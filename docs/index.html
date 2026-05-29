@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobOS — Indeed Job Intelligence</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">JobOS</span>
+      </div>
+      <p class="tagline">Live job market intelligence from Indeed</p>
+      <p class="updated-at" id="updatedAt"></p>
+    </div>
+  </header>
+
+  <main>
+    <!-- Stats row -->
+    <section class="stats-row" id="statsRow">
+      <div class="stat-card">
+        <div class="stat-value" id="statTotal">—</div>
+        <div class="stat-label">Jobs indexed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statAvgSalary">—</div>
+        <div class="stat-label">Avg salary</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statRemote">—</div>
+        <div class="stat-label">Remote / Hybrid</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statVisa">—</div>
+        <div class="stat-label">Sponsor H1B</div>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters-bar" id="filtersBar">
+      <input
+        type="search"
+        id="filterSearch"
+        class="filter-search"
+        placeholder="Search title or company…"
+        autocomplete="off"
+      />
+      <div class="filter-group">
+        <select id="filterArrangement" class="filter-select">
+          <option value="">All locations</option>
+          <option value="remote">Remote</option>
+          <option value="hybrid">Hybrid</option>
+          <option value="onsite">Onsite</option>
+          <option value="not_specified">Not specified</option>
+        </select>
+        <select id="filterVisa" class="filter-select">
+          <option value="">All visa</option>
+          <option value="sponsors">Sponsors H1B</option>
+          <option value="does_not_sponsor">Won't sponsor</option>
+          <option value="not_mentioned">Visa unknown</option>
+        </select>
+        <div class="salary-filter">
+          <label for="filterSalary">Min $<span id="salaryDisplay">0</span>k</label>
+          <input type="range" id="filterSalary" min="0" max="300" step="10" value="0" />
+        </div>
+      </div>
+      <div class="filter-meta">
+        <span id="resultCount"></span>
+        <button id="clearFilters" class="btn-clear">Clear</button>
+      </div>
+    </section>
+
+    <!-- Job grid -->
+    <section class="jobs-grid" id="jobsGrid">
+      <div class="loading">Loading jobs…</div>
+    </section>
+  </main>
+
+  <!-- Description drawer -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="drawer" id="drawer">
+    <button class="drawer-close" id="drawerClose">✕</button>
+    <div class="drawer-content" id="drawerContent"></div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
