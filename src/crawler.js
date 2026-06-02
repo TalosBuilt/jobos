@@ -75,34 +75,37 @@ async function fetchJobPage(browser, stub, attempt = 0) {
   }
 }
 
-export async function run({ query, location, pages: maxPages }) {
+export async function run({ queries, location, pages: maxPages }) {
   const browser = await launchBrowser();
   const allJobs = [];
 
   try {
-    // Phase 1: collect all stubs from SERP pages
+    // Phase 1: collect all stubs across all queries, deduplicated by job ID
     const seenIds = new Set();
     const allStubs = [];
 
-    for (let pageNum = 0; pageNum < maxPages; pageNum++) {
-      const url = buildSearchUrl(query, location, pageNum * 10);
-      const result = await fetchSearchPage(browser, url);
+    for (const query of queries) {
+      logger.info(`--- Query: "${query}" ---`);
+      for (let pageNum = 0; pageNum < maxPages; pageNum++) {
+        const url = buildSearchUrl(query, location, pageNum * 10);
+        const result = await fetchSearchPage(browser, url);
 
-      if (!result || !result.stubs) break;
+        if (!result || !result.stubs) break;
 
-      for (const stub of result.stubs) {
-        if (!seenIds.has(stub.id)) {
-          seenIds.add(stub.id);
-          allStubs.push(stub);
+        for (const stub of result.stubs) {
+          if (!seenIds.has(stub.id)) {
+            seenIds.add(stub.id);
+            allStubs.push(stub);
+          }
         }
-      }
 
-      if (!result.more) {
-        logger.info('No more SERP pages — stopping pagination');
-        break;
-      }
+        if (!result.more) {
+          logger.info('No more SERP pages — stopping pagination');
+          break;
+        }
 
-      if (pageNum < maxPages - 1) await randomDelay();
+        if (pageNum < maxPages - 1) await randomDelay();
+      }
     }
 
     logger.info(`Collected ${allStubs.length} unique job stubs — starting detail scrape`);

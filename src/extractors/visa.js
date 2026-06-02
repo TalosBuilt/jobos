@@ -1,3 +1,43 @@
+// ── Cap-exempt employer patterns ─────────────────────────────────────────────
+
+const CAP_EXEMPT_COMPANY_PATTERNS = [
+  /\b(university|universities|college|community college|school of|institute of technology|polytechnic)\b/i,
+  /\b(school district|public school|charter school|elementary school|middle school|high school|academy)\b/i,
+  /\bnational\s+(lab|laboratory|institute|center)\b/i,
+  /\b(nonprofit|non-profit|not-for-profit)\b/i,
+  /\b(dept\.?\s+of|department\s+of)\b/i,
+  /\b(government|federal|state\s+of\s+\w+|city\s+of\s+\w+|county\s+of\s+\w+)\b/i,
+];
+
+const CAP_EXEMPT_DESCRIPTION_PATTERNS = [
+  /501\(c\)\(?3\)?/i,
+  /tax[- ]?exempt\s+nonprofit/i,
+  /nonprofit\s+organization/i,
+  /institution\s+of\s+higher\s+education/i,
+  /accredited\s+(college|university|institution)/i,
+  /public\s+(university|school|college|institution)/i,
+  /state\s+(university|college)/i,
+  /equal\s+opportunity\s+employer[\s\S]{0,60}(university|college|school|nonprofit)/i,
+];
+
+export function detectCapExempt(company, description) {
+  const signals = [];
+
+  for (const re of CAP_EXEMPT_COMPANY_PATTERNS) {
+    const m = (company ?? '').match(re);
+    if (m) signals.push(m[0]);
+  }
+
+  for (const re of CAP_EXEMPT_DESCRIPTION_PATTERNS) {
+    const m = (description ?? '').match(re);
+    if (m) signals.push(m[0]);
+  }
+
+  return { isCapExempt: signals.length > 0, signals };
+}
+
+// ── Explicit sponsorship phrases ──────────────────────────────────────────────
+
 const SPONSOR_PHRASES = [
   /will\s+sponsor/i,
   /h[- ]?1[- ]?b\s+sponsor/i,
@@ -26,8 +66,16 @@ const NO_SPONSOR_PHRASES = [
   /without\s+employer\s+sponsor/i,
 ];
 
-export function detectVisa(text) {
-  if (!text) return { status: 'not_mentioned', signals: [] };
+// ── Main detector ─────────────────────────────────────────────────────────────
+
+export function detectVisa(text, company = '') {
+  // Cap-exempt employer type takes priority over description language
+  const capExempt = detectCapExempt(company, text);
+  if (capExempt.isCapExempt) {
+    return { status: 'cap_exempt', cap_exempt: true, signals: capExempt.signals };
+  }
+
+  if (!text) return { status: 'not_mentioned', cap_exempt: false, signals: [] };
 
   const positiveSignals = SPONSOR_PHRASES
     .map(re => { const m = text.match(re); return m ? m[0] : null; })
@@ -38,7 +86,6 @@ export function detectVisa(text) {
     .filter(Boolean);
 
   if (positiveSignals.length && negativeSignals.length) {
-    // Later-appearing statement is operative policy
     const firstPosIdx = Math.min(...SPONSOR_PHRASES
       .map(re => { const m = re.exec(text); return m ? m.index : Infinity; })
       .filter(i => i < Infinity));
@@ -47,11 +94,11 @@ export function detectVisa(text) {
       .filter(i => i < Infinity));
 
     return firstNegIdx > firstPosIdx
-      ? { status: 'does_not_sponsor', signals: negativeSignals }
-      : { status: 'sponsors', signals: positiveSignals };
+      ? { status: 'does_not_sponsor', cap_exempt: false, signals: negativeSignals }
+      : { status: 'sponsors', cap_exempt: false, signals: positiveSignals };
   }
 
-  if (negativeSignals.length) return { status: 'does_not_sponsor', signals: negativeSignals };
-  if (positiveSignals.length) return { status: 'sponsors', signals: positiveSignals };
-  return { status: 'not_mentioned', signals: [] };
+  if (negativeSignals.length) return { status: 'does_not_sponsor', cap_exempt: false, signals: negativeSignals };
+  if (positiveSignals.length) return { status: 'sponsors', cap_exempt: false, signals: positiveSignals };
+  return { status: 'not_mentioned', cap_exempt: false, signals: [] };
 }

@@ -95,6 +95,6 @@ export async function extractJobDetail(page, stub) {
     benefits,
     company_rating: parseRating(ratingText),
     company_reviews: parseReviews(reviewsText),
-    visa_sponsorship: detectVisa(description ?? ''),
+    visa_sponsorship: detectVisa(description ?? '', (company ?? stub.company) ?? ''),
   };
 }

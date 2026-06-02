@@ -17,7 +17,8 @@
   }
 
   function visaBadge(status) {
-    if (status === 'sponsors') return '<span class="visa-badge visa-sponsors">✓ Sponsors H1B</span>';
+    if (status === 'cap_exempt') return '<span class="visa-badge visa-cap-exempt">🟢 Cap-Exempt</span>';
+    if (status === 'sponsors') return '<span class="visa-badge visa-sponsors">🔵 Sponsors H1B</span>';
     if (status === 'does_not_sponsor') return '<span class="visa-badge visa-no">✗ Won\'t Sponsor</span>';
     return '<span class="visa-badge visa-unknown">? Visa Unknown</span>';
   }
@@ -52,8 +53,8 @@
     const hybrid = jobs.filter(j => j.work_arrangement === 'hybrid').length;
     document.getElementById('statRemote').textContent = remote + ' / ' + hybrid;
 
-    const sponsors = jobs.filter(j => j.visa_status === 'sponsors').length;
-    document.getElementById('statVisa').textContent = sponsors || '0';
+    const h1bFriendly = jobs.filter(j => j.visa_status === 'sponsors' || j.visa_status === 'cap_exempt').length;
+    document.getElementById('statVisa').textContent = h1bFriendly || '0';
   }
 
   // ── Cards ─────────────────────────────────────────────────────────────────
@@ -197,7 +198,9 @@
         if (!hay.includes(search)) return false;
       }
       if (arrangement && job.work_arrangement !== arrangement) return false;
-      if (visa && job.visa_status !== visa) return false;
+      if (visa === 'h1b_friendly') {
+        if (job.visa_status !== 'sponsors' && job.visa_status !== 'cap_exempt') return false;
+      } else if (visa && job.visa_status !== visa) return false;
       if (minSalary > 0 && (!job.salary_min || job.salary_min < minSalary)) return false;
       return true;
     });
