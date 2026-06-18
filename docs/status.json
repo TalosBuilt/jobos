@@ -1,0 +1,35 @@
+{
+  "last_crawl_started": null,
+  "last_crawl_finished": null,
+  "crawl_duration_min": null,
+  "queries_attempted": null,
+  "queries_succeeded": null,
+  "queries_failed": null,
+  "jobs_by_query": null,
+  "errors_by_query": null,
+  "last_export": "2026-06-18T06:31:24.512Z",
+  "last_analyze": "2026-06-18T07:03:24.761Z",
+  "last_snapshot": "2026-06-18T07:03:38.680Z",
+  "total_jobs": 212,
+  "fit_band_counts": {
+    "Strong fit": 25,
+    "Plausible stretch": 83,
+    "Income fallback": 76,
+    "Weak fit": 13,
+    "Credential blocker": 15
+  },
+  "category_counts": {
+    "cap_exempt_nonprofit": 32,
+    "ai_operations": 95,
+    "other": 39,
+    "remote_support_fallback": 15,
+    "education_adjacent": 9,
+    "austin_local": 18,
+    "operations_implementation": 4
+  },
+  "quick_apply": 106,
+  "credential_blockers": 15,
+  "authorization_risks": 11,
+  "h1b_friendly": 36,
+  "health": "ok"
+}

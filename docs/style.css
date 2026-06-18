@@ -411,3 +411,145 @@ main {
   .filter-search { flex: unset; }
   .filter-meta { margin-left: 0; }
 }
+
+/* ── Fit badges ── */
+.fit-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.fit-strong  { background: #14532d55; color: #4ade80; border: 1px solid #4ade80; }
+.fit-stretch { background: #78350f55; color: #fbbf24; border: 1px solid #fbbf24; }
+.fit-fallback{ background: #7c2d1255; color: #fb923c; border: 1px solid #fb923c; }
+.fit-weak    { background: transparent; color: var(--text-dim); border: 1px solid var(--border); }
+.fit-blocker { background: var(--red-bg); color: var(--red); border: 1px solid var(--red); }
+
+/* ── Fit score number ── */
+.fit-score-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  border-radius: 4px;
+  min-width: 30px;
+  text-align: center;
+}
+.fit-score-lg { font-size: 18px; padding: 4px 10px; }
+
+/* ── Card fit row ── */
+.card-fit-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* ── Quick apply badge ── */
+.quick-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: #1e3a5f;
+  color: #93c5fd;
+  border: 1px solid #93c5fd;
+  white-space: nowrap;
+}
+
+/* ── Why-fit chips ── */
+.card-why { display: flex; flex-wrap: wrap; gap: 5px; }
+.why-chip {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #14532d33;
+  border: 1px solid #4ade8055;
+  color: #86efac;
+}
+
+/* ── Risk chips ── */
+.card-risks { display: flex; flex-wrap: wrap; gap: 5px; }
+.risk-chip {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--red-bg);
+  border: 1px solid #ef444455;
+  color: #fca5a5;
+}
+.gap-chip {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--yellow-bg);
+  border: 1px solid #eab30855;
+  color: #fde047;
+}
+
+/* ── Drawer enrichment block ── */
+.drawer-enrichment {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+.drawer-fit-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.application-angle {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.angle-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  margin-right: 6px;
+}
+
+/* ── Second filter row ── */
+.filter-group-2 {
+  flex: 1 1 100%;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+.filter-score {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.filter-score input[type="range"] {
+  width: 90px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.filter-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+.filter-checkbox input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}

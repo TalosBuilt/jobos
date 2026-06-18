@@ -6,7 +6,13 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "install:browsers": "npx playwright install chromium"
+    "install:browsers": "npx playwright install chromium",
+    "analyze": "node analyze.js",
+    "snapshot": "node scripts/snapshot.js",
+    "preview": "node scripts/preview.js",
+    "check": "node scripts/checkScoring.js",
+    "richard": "node richard.js",
+    "daily": "node richard.js && node export.js && npm run analyze && npm run snapshot"
   },
   "dependencies": {
     "playwright": "^1.51.0",

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JobOS — Indeed Job Intelligence</title>
+  <title>JobOS — Richard's Job Dashboard</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -13,7 +13,7 @@
         <span class="logo-icon">⚡</span>
         <span class="logo-text">JobOS</span>
       </div>
-      <p class="tagline">Live job market intelligence from Indeed</p>
+      <p class="tagline">Personal employment triage dashboard — Richard Barrett</p>
       <p class="updated-at" id="updatedAt"></p>
     </div>
   </header>
@@ -26,12 +26,12 @@
         <div class="stat-label">Jobs indexed</div>
       </div>
       <div class="stat-card">
-        <div class="stat-value" id="statAvgSalary">—</div>
-        <div class="stat-label">Avg salary</div>
+        <div class="stat-value" id="statActionable">—</div>
+        <div class="stat-label">Actionable (strong + stretch)</div>
       </div>
       <div class="stat-card">
-        <div class="stat-value" id="statRemote">—</div>
-        <div class="stat-label">Remote / Hybrid</div>
+        <div class="stat-value" id="statQuickApply">—</div>
+        <div class="stat-label">Quick apply</div>
       </div>
       <div class="stat-card">
         <div class="stat-value" id="statVisa">—</div>
@@ -49,25 +49,56 @@
         autocomplete="off"
       />
       <div class="filter-group">
+        <select id="filterBand" class="filter-select">
+          <option value="">All bands</option>
+          <option value="Strong fit">Strong fit</option>
+          <option value="Plausible stretch">Plausible stretch</option>
+          <option value="Income fallback">Income fallback</option>
+          <option value="Weak fit">Weak fit</option>
+          <option value="Credential blocker">Credential blocker</option>
+        </select>
+        <select id="filterCategory" class="filter-select">
+          <option value="">All categories</option>
+          <option value="ai_operations">AI Operations</option>
+          <option value="operations_implementation">Operations / Implementation</option>
+          <option value="education_adjacent">Education / Learning</option>
+          <option value="research_writing_content">Research / Writing</option>
+          <option value="remote_support_fallback">Remote Support</option>
+          <option value="austin_local">Austin / Local</option>
+          <option value="cap_exempt_nonprofit">Cap-Exempt / Nonprofit</option>
+        </select>
         <select id="filterArrangement" class="filter-select">
           <option value="">All locations</option>
           <option value="remote">Remote</option>
           <option value="hybrid">Hybrid</option>
           <option value="onsite">Onsite</option>
-          <option value="not_specified">Not specified</option>
         </select>
         <select id="filterVisa" class="filter-select">
           <option value="">All visa</option>
-          <option value="cap_exempt">🟢 Cap-Exempt (Universities/Nonprofits)</option>
-          <option value="sponsors">🔵 Sponsors H1B</option>
-          <option value="h1b_friendly">✨ All H1B Friendly</option>
+          <option value="cap_exempt">Cap-Exempt</option>
+          <option value="sponsors">Sponsors H1B</option>
+          <option value="h1b_friendly">All H1B Friendly</option>
           <option value="does_not_sponsor">Won't sponsor</option>
           <option value="not_mentioned">Visa unknown</option>
         </select>
+      </div>
+      <div class="filter-group filter-group-2">
         <div class="salary-filter">
           <label for="filterSalary">Min $<span id="salaryDisplay">0</span>k</label>
           <input type="range" id="filterSalary" min="0" max="300" step="10" value="0" />
         </div>
+        <div class="filter-score">
+          <label for="filterScore">Min score <span id="scoreDisplay">0</span></label>
+          <input type="range" id="filterScore" min="0" max="100" step="5" value="0" />
+        </div>
+        <label class="filter-checkbox">
+          <input type="checkbox" id="filterQuickApply" />
+          <span>Quick apply only</span>
+        </label>
+        <label class="filter-checkbox">
+          <input type="checkbox" id="filterHideBlockers" checked />
+          <span>Hide blockers</span>
+        </label>
       </div>
       <div class="filter-meta">
         <span id="resultCount"></span>
